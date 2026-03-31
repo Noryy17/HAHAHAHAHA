@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS DOM</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <center>
+      <div class="container">
+        <div class="header">
+          <h3>Daftar Kucing</h3>
+        </div>
+        <form action="">
+            <!-- input nama kucing -->
+          <label for="nama">Nama Kucingmu</label><br />
+          <input
+            type="text"
+            placeholder="Nama Kucingmu apa"
+            id="namaKucing"
+          /><br /><br />
+
+          <!-- input jenis kucing -->
+          <label for="jenisKucing">Jenis Kucing</label><br />
+          <select name="jenisKucing" id="jenisKucing">
+            <option value="">-- Pilih Jenis Kucingmu --</option>
+            <option value="Angora">Angora</option>
+            <option value="Bigbone">Bigbone</option></select
+          ><br /><br />
+
+          <!-- input warna -->
+          <p>Warna Kucing</p>
+          <input type="radio" name="warna" id="oren" value="Oren" />
+          <label for="oren">Oren</label> <br />
+
+          <input type="radio" name="warna" id="putih" value="Putih" />
+          <label for="putih">Putih</label><br />
+
+          <!-- input tanggal make type date -->
+          <label for="tanggalLahir">Tanggal</label><br />
+          <input type="date" id="tanggalLahir" /><br /><br />
+
+          <!-- textarea buat deskripsi -->
+          <label for="deskripsi">Deskripsi</label><br />
+          <textarea
+            placeholder="Tulis deskripsimu di sini"
+            name="deskripsi"
+            id="deskripsi"
+            cols="30"
+            rows="5"
+          ></textarea
+          ><br /><br />
+
+          <button type="submit" onclick="kirimData()">Submit</button>
+        </form>
+      </div>
+    </center>
+function kirimData() {
+  var namaKucing = document.getElementById("namaKucing").value;
+  var jenisKucing = document.getElementById("jenisKucing").value;
+  var warna = document.querySelector("input[name=warna]:checked"); 
+  var tanggal = document.getElementById("tanggalLahir").value; 
+  var deskripsi = document.getElementById("deskripsi").value;
+
+//validasi semua kolom terisi
+  if (!namaKucing  !jenisKucing  !deskripsi  !warna  !tanggal) {
+    alert("Mohon lengkapi semua data.");
+    return;
+  }
+
+  // Pastikan warna sudah dipilih
+  if (!warna) {
+    alert("Mohon pilih warna.");
+    return;
+  }
+  var nilaiwarna = warna.value; 
+
+  alert(
+    "namaKucing : " + namaKucing +
+    "\njenisKucing : " + jenisKucing +
+    "\nwarna : " + nilaiwarna +
+    "\nTanggal : " + tanggal +  
+    "\ndeskripsi : " + deskripsi 
+  );
+
+  clearForm();
+}
+
+function clearForm() {
+  document.getElementById("namaKucing").value = ""; 
+  document.getElementById("jenisKucing").value = "";   
+  document.getElementById("deskripsi").value = "";
+  document.getElementById("tanggalLahir").value = ""; 
+
+
+  var radioButtons = document.querySelectorAll('input[name="warna"]');
+  for (var i = 0; i < radioButtons.length; i++) {
+    radioButtons[i].checked = false;
+  }
+}
+    <script src="script.js"></script>
+  </body>
+</html>
