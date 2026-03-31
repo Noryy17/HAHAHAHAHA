@@ -5,17 +5,12 @@ function kirimData() {
   var tanggal = document.getElementById("tanggalLahir").value; 
   var deskripsi = document.getElementById("deskripsi").value;
 
-//validasi semua kolom terisi
-  if (!namaKucing  !jenisKucing  !deskripsi  !warna  !tanggal) {
+  // Validasi semua kolom terisi (Tambahkan operator ||)
+  if (!namaKucing || !jenisKucing || !deskripsi || !warna || !tanggal) {
     alert("Mohon lengkapi semua data.");
     return;
   }
 
-  // Pastikan warna sudah dipilih
-  if (!warna) {
-    alert("Mohon pilih warna.");
-    return;
-  }
   var nilaiwarna = warna.value; 
 
   alert(
@@ -34,7 +29,6 @@ function clearForm() {
   document.getElementById("jenisKucing").value = "";   
   document.getElementById("deskripsi").value = "";
   document.getElementById("tanggalLahir").value = ""; 
-
 
   var radioButtons = document.querySelectorAll('input[name="warna"]');
   for (var i = 0; i < radioButtons.length; i++) {
