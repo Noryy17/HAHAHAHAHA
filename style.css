@@ -1,17 +1,64 @@
+/* NAMING SYSTEM: Frame utama website */
 body {
     font-family: Arial, sans-serif;
-    background-color: #3E6555;
+    /* Warna (Solid): Kode HEX mutlak Biru Kehijauan */
+    background-color: #6199A6; 
     margin: 0;
     padding: 0;
 }
 
+/* NAMING SYSTEM: Card_Background (Kotak Putih) */
 .container {
+    /* Dimensi & Posisi: Width maksimal 350px agar proporsional di tengah */
     width: 80%;
-    max-width: 250px;
-    margin: 40px auto;
-    background-color: #EFF5F3;
+    max-width: 350px;
+    margin: 40px auto; 
+    
+    /* Warna (Solid): Putih bersih untuk Card */
+    background-color: #FFFFFF; 
+    
+    /* Ruang napas (Padding) kiri-kanan-atas-bawah 30px */
     padding: 30px;
-    border-radius: 10px;
-    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
-    text-align: left;
+    
+    /* Radius: Lengkungan di 4 sudut kotak sebesar 8px (Di Figma shortcut: klik elemen, tahan Cmd/Ctrl dan tarik titik sudut) */
+    border-radius: 8px; 
+    
+    /* Effects (Drop Shadow): X:2, Y:2, Blur:10, Spread:0, Opacity hitam 10% (0.1) */
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1); 
+    
+    text-align: left; 
+}
+
+/* NAMING SYSTEM: Input_Fields */
+input[type="text"], select, input[type="date"], textarea {
+    /* Dimensi W: 90% menyesuaikan lebar parent (container) */
+    width: 90%; 
+    padding: 8px;
+    margin-top: 5px;
+    /* Properti Lain: Stroke (Tebal 1px, Posisi Outside, Solid Color Abu-abu) */
+    border: 1px solid #CCCCCC;
+    border-radius: 4px;
+}
+
+/* NAMING SYSTEM: Button_Primary */
+.btn-primary {
+    /* Warna (Solid): Biru sesuai background layar */
+    background-color: #6199A6; 
+    color: #FFFFFF;
+    padding: 10px;
+    border: none;
+    width: 100%; 
+    border-radius: 5px;
+    cursor: pointer; /* Ubah kursor jadi panah tangan */
+}
+
+/* NAMING SYSTEM: Button_Secondary */
+.btn-secondary {
+    background-color: #E0E0E0; /* Abu-abu terang */
+    color: #333333;
+    padding: 10px;
+    border: none;
+    width: 100%; 
+    border-radius: 5px;
+    cursor: pointer;
 }

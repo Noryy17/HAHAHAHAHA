@@ -1,56 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JS DOM</title>
+    <title>Tugas Praktikum JS</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <script>
+      alert("Halo! Selamat datang di Form Pendaftaran Peminatan. Semangat nugasnya!");
+    </script>
+
     <center>
       <div class="container">
-        <div class="header">
-          <h3>Daftar Kucing</h3>
-        </div>
-        <form action="">
-          <label for="namaKucing">Nama Kucingmu</label><br />
-          <input
-            type="text"
-            placeholder="Nama Kucingmu apa"
-            id="namaKucing"
-          /><br /><br />
+        <h3>Pendaftaran Peminatan</h3>
+        
+        <p id="tanggal" style="font-size: 14px; color: #666666; font-style: italic;"></p>
+        
+        <form>
+          <label for="nama">Nama</label><br />
+          <input type="text" placeholder="Nama anda" id="nama" /><br /><br />
 
-          <label for="jenisKucing">Jenis Kucing</label><br />
-          <select name="jenisKucing" id="jenisKucing">
-            <option value="">-- Pilih Jenis Kucingmu --</option>
-            <option value="Angora">Angora</option>
-            <option value="Bigbone">Bigbone</option>
+          <label for="nim">NIM</label><br />
+          <input type="text" placeholder="NIM anda" id="nim" /><br /><br />
+
+          <label for="angkatan">Angkatan</label><br />
+          <select id="angkatan">
+            <option value="">-- Pilih Angkatan --</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
           </select><br /><br />
 
-          <p>Warna Kucing</p>
-          <input type="radio" name="warna" id="oren" value="Oren" />
-          <label for="oren">Oren</label> <br />
+          <p>Peminatan pada bidang:</p>
+          <input type="radio" name="peminatan" id="prog" value="Programming" />
+          <label for="prog">Programming</label> <br />
+          
+          <input type="radio" name="peminatan" id="des" value="Desain" />
+          <label for="des">Desain</label><br />
+          
+          <input type="radio" name="peminatan" id="jar" value="Jaringan" />
+          <label for="jar">Jaringan</label><br />
+          
+          <input type="radio" name="peminatan" id="dat" value="Data" />
+          <label for="dat">Data</label><br /><br />
 
-          <input type="radio" name="warna" id="putih" value="Putih" />
-          <label for="putih">Putih</label><br />
+          <label for="tanggalInput">Tanggal Pendaftaran</label><br />
+          <input type="date" id="tanggalInput" /><br /><br />
 
-          <label for="tanggalLahir">Tanggal</label><br />
-          <input type="date" id="tanggalLahir" /><br /><br />
+          <label for="alamat">Alamat</label><br />
+          <textarea placeholder="Tulis alamatmu di sini" id="alamat" cols="30" rows="5"></textarea><br /><br />
 
-          <label for="deskripsi">Deskripsi</label><br />
-          <textarea
-            placeholder="Tulis deskripsimu di sini"
-            name="deskripsi"
-            id="deskripsi"
-            cols="30"
-            rows="5"
-          ></textarea><br /><br />
-
-          <button type="button" onclick="kirimData()">Submit</button>
+          <button type="button" class="btn-primary" onclick="tampil()">Submit</button>
+          <br><br>
+          <button type="button" class="btn-secondary" onclick="show()">Pop Up Perkenalan</button>
         </form>
       </div>
     </center>
     
-    <script src="java.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
